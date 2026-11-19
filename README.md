@@ -1,6 +1,6 @@
 # Samply UI
 
-Sistema de diseño de Samply, que se publica como el paquete `@gosamply/ui`. Contiene los componentes helm de [spartan/ui](https://spartan.ng) con el tema de Samply (slate, estilo maia, colores success/warning y modo oscuro), documentados en Storybook.
+Sistema de diseño de Samply, que se publica como el paquete `@gosamply/ui`. Contiene los componentes helm de [spartan/ui](https://spartan.ng) con el tema Samply Glow (navy/blue, Poppins incluida, estilo maia, colores success/warning y modo oscuro), documentados en Storybook.
 
 Stack: Angular 21, ng-packagr, Tailwind v4, Storybook 10 (`@storybook/angular-vite`) y pnpm 11.
 
@@ -62,5 +62,7 @@ En la hoja de estilos global, después de Tailwind:
 ```
 
 Añade también `provideSpartanHlm()` (de `@gosamply/ui/utils`) a los providers de la app. `theme.css` incluye `@source './fesm2022'`, así que el Tailwind de la app escanea las clases de la librería aunque esté en `node_modules`.
+
+Para las pantallas de bienvenida (login, onboarding, estados vacíos) está `<hlm-glow-backdrop />` (de `@gosamply/ui/glow`): luces, puntos y grano de Samply Glow. El contenedor padre pone el fondo, con `relative isolate overflow-hidden bg-navy`. No va en pantallas de trabajo.
 
 **Nota:** `@ng-icons` 35 o superior exige Angular 22. Con Angular 21 hay que usar `^34`.

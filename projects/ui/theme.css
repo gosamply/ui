@@ -1,5 +1,7 @@
 /*
- * @gosamply/ui theme: design tokens (light + dark) and the spartan/ui Tailwind preset.
+ * @gosamply/ui theme: Samply Glow design tokens (light + dark) and the spartan/ui Tailwind preset.
+ * Source of the values: Samply Glow Design System (tokens/glow-tokens.css). Hex is kept on purpose so every value
+ * can be traced back to the brand token named in the comment.
  *
  * Consumers import it after Tailwind:
  *   @import 'tailwindcss';
@@ -10,91 +12,111 @@
 /* Tailwind v4 skips node_modules, so point it at the library's compiled components. */
 @source './fesm2022';
 
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/poppins-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/poppins-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/poppins-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/poppins-700.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light;
 
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, Poppins, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  /* blue, blue-light, aqua, sky, navy-600 */
+  --chart-1: #1565c0;
+  --chart-2: #42a5f5;
+  --chart-3: #5fd3e0;
+  --chart-4: #6da8da;
+  --chart-5: #25387a;
+  /* md = 8px (--r-md), 2xl = 18px (--r-xl, cards) with the preset's multipliers */
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.75 0.14 233);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.65 0.22 16);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --success: oklch(0.77 0.15 163);
-  --success-foreground: oklch(0.984 0.003 247.858);
-  --warning: oklch(0.86 0.17 92);
-  --warning-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --background: #f4f8ff; /* --bg */
+  --foreground: #0d1b4b; /* --text / navy */
+  --card: #ffffff;
+  --card-foreground: #0d1b4b;
+  --popover: #ffffff;
+  --popover-foreground: #0d1b4b;
+  --primary: #1565c0; /* --blue */
+  --primary-foreground: #ffffff;
+  --secondary: #e3f2fd; /* --blue-50 */
+  --secondary-foreground: #1565c0;
+  --muted: #eaf1fa; /* --table-head */
+  --muted-foreground: #5f7d9c; /* --text-2 */
+  --accent: #e3f2fd;
+  --accent-foreground: #0d1b4b;
+  --destructive: #e53935; /* --red */
+  --destructive-foreground: #ffffff;
+  --success: #27ae60; /* --green */
+  --success-foreground: #ffffff;
+  --warning: #e69500; /* --amber */
+  --warning-foreground: #ffffff;
+  --border: #e0e8f0; /* --border */
+  --input: #c9d6e5; /* --border-strong */
+  --ring: #1565c0;
+  /* navy sidebar, as in the Samply product design system */
+  --sidebar: #0d1b4b;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #42a5f5; /* --blue-light */
+  --sidebar-primary-foreground: #0d1b4b;
+  --sidebar-accent: #1b2c66; /* --navy-700 */
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 14%); /* --on-navy-3 */
+  --sidebar-ring: #42a5f5;
 }
 
+/* Glow has no app dark palette; derived from the navy scale. */
 :root.dark {
   color-scheme: dark;
 
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.75 0.14 233);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.65 0.22 16);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --success: oklch(0.77 0.15 163);
-  --success-foreground: oklch(0.984 0.003 247.858);
-  --warning: oklch(0.86 0.17 92);
-  --warning-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.984 0.003 247.858);
-  --sidebar-primary-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: #081236; /* --navy-900 */
+  --foreground: #ffffff;
+  --card: #0d1b4b;
+  --card-foreground: #ffffff;
+  --popover: #0d1b4b;
+  --popover-foreground: #ffffff;
+  --primary: #42a5f5; /* --blue-light: better contrast on navy */
+  --primary-foreground: #081236;
+  --secondary: #1b2c66; /* --navy-700 */
+  --secondary-foreground: #ffffff;
+  --muted: #1b2c66;
+  --muted-foreground: #6da8da; /* --sky */
+  --accent: #1b2c66;
+  --accent-foreground: #ffffff;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #42a5f5;
+  --sidebar: #081236;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #42a5f5;
+  --sidebar-primary-foreground: #081236;
+  --sidebar-accent: #1b2c66;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #42a5f5;
 }
 
 @theme inline {
@@ -104,11 +126,37 @@
   --color-warning-foreground: var(--warning-foreground);
 }
 
+/* Fixed brand colors (same in light and dark). `static` always emits the variables, so apps can use
+   var(--color-navy) from component styles or TS, not only via bg-navy/text-sky utilities. */
+@theme static {
+  --color-navy: #0d1b4b;
+  --color-sky: #6da8da;
+  --color-aqua: #5fd3e0; /* AI accent */
+}
+
+/* Glow shadows and motion. */
+@theme {
+  --shadow-sm: 0 1px 3px rgb(13 27 75 / 0.08), 0 1px 2px rgb(13 27 75 / 0.04);
+  --shadow-md: 0 4px 12px rgb(13 27 75 / 0.1);
+  --shadow-lg: 0 2px 4px rgb(13 27 75 / 0.06), 0 12px 24px rgb(13 27 75 / 0.1), 0 32px 64px rgb(13 27 75 / 0.14);
+  --shadow-xl: 0 4px 8px rgb(8 18 54 / 0.18), 0 24px 48px rgb(8 18 54 / 0.28), 0 60px 120px rgb(8 18 54 / 0.3);
+
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 }
