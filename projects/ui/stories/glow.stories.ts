@@ -10,9 +10,9 @@ import { HlmLabelImports } from '@gosamply/ui/label';
   selector: 'spartan-glow-preview',
   imports: [HlmGlowImports, HlmCardImports, HlmLabelImports, HlmInputImports, HlmButtonImports],
   template: `
-    <section class="relative isolate flex min-h-[600px] items-center justify-center overflow-hidden rounded-2xl bg-navy p-4">
+    <section class="dark relative isolate flex min-h-[600px] items-center justify-center overflow-hidden rounded-2xl bg-navy p-4">
       <hlm-glow-backdrop />
-      <hlm-card class="w-full max-w-sm shadow-xl">
+      <hlm-card class="glass w-full max-w-sm shadow-xl">
         <hlm-card-header>
           <h3 hlmCardTitle>Welcome back</h3>
           <p hlmCardDescription>Glow is for welcome screens: login, onboarding and empty states.</p>

@@ -1,7 +1,7 @@
 /*
  * @gosamply/ui theme: Samply Glow design tokens (light + dark) and the spartan/ui Tailwind preset.
- * Source of the values: Samply Glow Design System (tokens/glow-tokens.css). Hex is kept on purpose so every value
- * can be traced back to the brand token named in the comment.
+ * Source of the values: Samply Glow Design System (tokens/glow-tokens.css). Colors use OKLCH like spartan's base
+ * themes; each one keeps its brand hex and Glow token name in a comment so it can be traced back to the brand.
  *
  * Consumers import it after Tailwind:
  *   @import 'tailwindcss';
@@ -46,77 +46,85 @@
 
   --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  /* blue, blue-light, aqua, sky, navy-600 */
-  --chart-1: #1565c0;
-  --chart-2: #42a5f5;
-  --chart-3: #5fd3e0;
-  --chart-4: #6da8da;
-  --chart-5: #25387a;
+  --chart-1: oklch(0.513 0.16 255.673); /* #1565C0 --blue */
+  --chart-2: oklch(0.7 0.149 246.66); /* #42A5F5 --blue-light */
+  --chart-3: oklch(0.805 0.106 205.302); /* #5FD3E0 --aqua */
+  --chart-4: oklch(0.711 0.096 245.283); /* #6DA8DA --sky */
+  --chart-5: oklch(0.365 0.115 268.16); /* #25387A --navy-600 */
   /* md = 8px (--r-md), 2xl = 18px (--r-xl, cards) with the preset's multipliers */
   --radius: 0.625rem;
-  --background: #f4f8ff; /* --bg */
-  --foreground: #0d1b4b; /* --text / navy */
-  --card: #ffffff;
-  --card-foreground: #0d1b4b;
-  --popover: #ffffff;
-  --popover-foreground: #0d1b4b;
-  --primary: #1565c0; /* --blue */
-  --primary-foreground: #ffffff;
-  --secondary: #e3f2fd; /* --blue-50 */
-  --secondary-foreground: #1565c0;
-  --muted: #eaf1fa; /* --table-head */
-  --muted-foreground: #5f7d9c; /* --text-2 */
-  --accent: #e3f2fd;
-  --accent-foreground: #0d1b4b;
-  --destructive: #e53935; /* --red */
-  --destructive-foreground: #ffffff;
-  --success: #27ae60; /* --green */
-  --success-foreground: #ffffff;
-  --warning: #e69500; /* --amber */
-  --warning-foreground: #ffffff;
-  --border: #e0e8f0; /* --border */
-  --input: #c9d6e5; /* --border-strong */
-  --ring: #1565c0;
-  /* navy sidebar, as in the Samply product design system */
-  --sidebar: #0d1b4b;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #42a5f5; /* --blue-light */
-  --sidebar-primary-foreground: #0d1b4b;
-  --sidebar-accent: #1b2c66; /* --navy-700 */
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgb(255 255 255 / 14%); /* --on-navy-3 */
-  --sidebar-ring: #42a5f5;
+  --background: oklch(0.978 0.01 261.789); /* #F4F8FF --bg */
+  --foreground: oklch(0.245 0.091 266.963); /* #0D1B4B --text / navy */
+  --card: oklch(1 0 0); /* #FFFFFF */
+  --card-foreground: oklch(0.245 0.091 266.963); /* #0D1B4B */
+  --popover: oklch(1 0 0); /* #FFFFFF */
+  --popover-foreground: oklch(0.245 0.091 266.963); /* #0D1B4B */
+  --primary: oklch(0.513 0.16 255.673); /* #1565C0 --blue */
+  --primary-foreground: oklch(1 0 0); /* #FFFFFF */
+  --secondary: oklch(0.953 0.022 239.427); /* #E3F2FD --blue-50 */
+  --secondary-foreground: oklch(0.513 0.16 255.673); /* #1565C0 */
+  --muted: oklch(0.955 0.014 254.606); /* #EAF1FA --table-head */
+  --muted-foreground: oklch(0.579 0.059 249.704); /* #5F7D9C --text-2 */
+  --accent: oklch(0.953 0.022 239.427); /* #E3F2FD --blue-50 */
+  --accent-foreground: oklch(0.245 0.091 266.963); /* #0D1B4B */
+  --destructive: oklch(0.608 0.209 27.028); /* #E53935 --red */
+  --destructive-foreground: oklch(1 0 0); /* #FFFFFF */
+  --success: oklch(0.663 0.16 152.371); /* #27AE60 --green */
+  --success-foreground: oklch(1 0 0); /* #FFFFFF */
+  --warning: oklch(0.734 0.158 71.033); /* #E69500 --amber */
+  --warning-foreground: oklch(1 0 0); /* #FFFFFF */
+  --border: oklch(0.927 0.014 247.977); /* #E0E8F0 --border */
+  --input: oklch(0.871 0.025 251.92); /* #C9D6E5 --border-strong */
+  --ring: oklch(0.513 0.16 255.673); /* #1565C0 */
+  /* Glass surface (header, sidebar, `glass` utility): white over the light background */
+  --glass: oklch(1 0 0 / 72%);
+  --glass-border: oklch(0.245 0.091 266.963 / 8%); /* navy 8% */
+  --sidebar: oklch(1 0 0 / 72%); /* = --glass; the sidebar adds backdrop-blur */
+  --sidebar-foreground: oklch(0.245 0.091 266.963); /* #0D1B4B */
+  --sidebar-primary: oklch(0.513 0.16 255.673); /* #1565C0 */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #FFFFFF */
+  --sidebar-accent: oklch(0.953 0.022 239.427); /* #E3F2FD --blue-50 */
+  --sidebar-accent-foreground: oklch(0.245 0.091 266.963); /* #0D1B4B */
+  --sidebar-border: oklch(0.927 0.014 247.977); /* #E0E8F0 */
+  --sidebar-ring: oklch(0.513 0.16 255.673); /* #1565C0 */
 }
 
-/* Glow has no app dark palette; derived from the navy scale. */
-:root.dark {
+/*
+ * Glow has no app dark palette; derived from the navy scale.
+ * `.dark` (not `:root.dark`) so it also works on a section: always-dark surfaces such as the Glow welcome screens
+ * put `class="dark"` on their wrapper to get dark tokens inside, whatever the app theme is.
+ */
+.dark {
   color-scheme: dark;
 
-  --background: #081236; /* --navy-900 */
-  --foreground: #ffffff;
-  --card: #0d1b4b;
-  --card-foreground: #ffffff;
-  --popover: #0d1b4b;
-  --popover-foreground: #ffffff;
-  --primary: #42a5f5; /* --blue-light: better contrast on navy */
-  --primary-foreground: #081236;
-  --secondary: #1b2c66; /* --navy-700 */
-  --secondary-foreground: #ffffff;
-  --muted: #1b2c66;
-  --muted-foreground: #6da8da; /* --sky */
-  --accent: #1b2c66;
-  --accent-foreground: #ffffff;
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 15%);
-  --ring: #42a5f5;
-  --sidebar: #081236;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #42a5f5;
-  --sidebar-primary-foreground: #081236;
-  --sidebar-accent: #1b2c66;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgb(255 255 255 / 10%);
-  --sidebar-ring: #42a5f5;
+  --background: oklch(0.2 0.072 267.482); /* #081236 --navy-900 */
+  --foreground: oklch(1 0 0); /* #FFFFFF */
+  --card: oklch(0.245 0.091 266.963); /* #0D1B4B --navy */
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.245 0.091 266.963); /* #0D1B4B */
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.7 0.149 246.66); /* #42A5F5 --blue-light: better contrast on navy */
+  --primary-foreground: oklch(0.2 0.072 267.482); /* #081236 */
+  --secondary: oklch(0.316 0.104 267.7); /* #1B2C66 --navy-700 */
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.316 0.104 267.7); /* #1B2C66 */
+  --muted-foreground: oklch(0.711 0.096 245.283); /* #6DA8DA --sky */
+  --accent: oklch(0.316 0.104 267.7); /* #1B2C66 */
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.149 246.66); /* #42A5F5 */
+  /* Glow glass: white 6% + white 12% line (--glass / --glass-line) */
+  --glass: oklch(1 0 0 / 6%);
+  --glass-border: oklch(1 0 0 / 12%);
+  --sidebar: oklch(1 0 0 / 6%); /* = --glass */
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.7 0.149 246.66); /* #42A5F5 */
+  --sidebar-primary-foreground: oklch(0.2 0.072 267.482); /* #081236 */
+  --sidebar-accent: oklch(0.316 0.104 267.7); /* #1B2C66 */
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.7 0.149 246.66); /* #42A5F5 */
 }
 
 @theme inline {
@@ -129,9 +137,9 @@
 /* Fixed brand colors (same in light and dark). `static` always emits the variables, so apps can use
    var(--color-navy) from component styles or TS, not only via bg-navy/text-sky utilities. */
 @theme static {
-  --color-navy: #0d1b4b;
-  --color-sky: #6da8da;
-  --color-aqua: #5fd3e0; /* AI accent */
+  --color-navy: oklch(0.245 0.091 266.963); /* #0D1B4B */
+  --color-sky: oklch(0.711 0.096 245.283); /* #6DA8DA */
+  --color-aqua: oklch(0.805 0.106 205.302); /* #5FD3E0, AI accent */
 }
 
 /* Glow shadows and motion. */
@@ -143,6 +151,19 @@
 
   --default-transition-duration: 180ms;
   --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/*
+ * Glow glass surface (.glass in glow-base.css): translucent --glass background, --glass-border edge and blur.
+ * It re-points --card at the glass color, so `<hlm-card class="glass">` works without fighting bg-card.
+ * Light it is frosted white (sticky headers over scrolling content); inside `.dark` it is the Glow white 6%.
+ */
+@utility glass {
+  --card: var(--glass);
+  background-color: var(--glass);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
 }
 
 @layer base {
