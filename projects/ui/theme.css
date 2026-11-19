@@ -12,6 +12,10 @@
 /* Tailwind v4 skips node_modules, so point it at the library's compiled components. */
 @source './fesm2022';
 
+/* The preset's dark variant is `&:is(.dark *)`; also stop at a `.light` section inside a dark app, so
+   components there don't pick their dark: styles on top of light tokens. */
+@custom-variant dark (&:is(.dark *):not(.light *));
+
 @font-face {
   font-family: 'Poppins';
   font-style: normal;
@@ -41,7 +45,13 @@
   src: url('./fonts/poppins-700.woff2') format('woff2');
 }
 
-:root {
+/*
+ * `.light` and `.dark` also work on a section, not only on <html>: a surface that must keep one theme whatever the
+ * app theme is (e.g. the Glow welcome screens, which are always light) puts the class on its wrapper; its own
+ * declarations override the tokens inherited from <html>.
+ */
+:root,
+.light {
   color-scheme: light;
 
   --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -76,10 +86,10 @@
   --border: oklch(0.927 0.014 247.977); /* #E0E8F0 --border */
   --input: oklch(0.871 0.025 251.92); /* #C9D6E5 --border-strong */
   --ring: oklch(0.513 0.16 255.673); /* #1565C0 */
-  /* Glass surface (header, sidebar, `glass` utility): white over the light background */
+  /* Glass surface (`glass` utility, e.g. sticky headers): white over the light background */
   --glass: oklch(1 0 0 / 72%);
   --glass-border: oklch(0.245 0.091 266.963 / 8%); /* navy 8% */
-  --sidebar: oklch(1 0 0 / 72%); /* = --glass; the sidebar adds backdrop-blur */
+  --sidebar: oklch(0.993 0.003 247.857); /* #FBFDFF: what a glass header looks like over --background */
   --sidebar-foreground: oklch(0.245 0.091 266.963); /* #0D1B4B */
   --sidebar-primary: oklch(0.513 0.16 255.673); /* #1565C0 */
   --sidebar-primary-foreground: oklch(1 0 0); /* #FFFFFF */
@@ -89,11 +99,7 @@
   --sidebar-ring: oklch(0.513 0.16 255.673); /* #1565C0 */
 }
 
-/*
- * Glow has no app dark palette; derived from the navy scale.
- * `.dark` (not `:root.dark`) so it also works on a section: always-dark surfaces such as the Glow welcome screens
- * put `class="dark"` on their wrapper to get dark tokens inside, whatever the app theme is.
- */
+/* Glow has no app dark palette; derived from the navy scale. */
 .dark {
   color-scheme: dark;
 
@@ -117,7 +123,7 @@
   /* Glow glass: white 6% + white 12% line (--glass / --glass-line) */
   --glass: oklch(1 0 0 / 6%);
   --glass-border: oklch(1 0 0 / 12%);
-  --sidebar: oklch(1 0 0 / 6%); /* = --glass */
+  --sidebar: oklch(0.274 0.11 266.662); /* #0F205C: what a glass header looks like over --background */
   --sidebar-foreground: oklch(1 0 0);
   --sidebar-primary: oklch(0.7 0.149 246.66); /* #42A5F5 */
   --sidebar-primary-foreground: oklch(0.2 0.072 267.482); /* #081236 */
@@ -156,7 +162,7 @@
 /*
  * Glow glass surface (.glass in glow-base.css): translucent --glass background, --glass-border edge and blur.
  * It re-points --card at the glass color, so `<hlm-card class="glass">` works without fighting bg-card.
- * Light it is frosted white (sticky headers over scrolling content); inside `.dark` it is the Glow white 6%.
+ * In light it is frosted white (sticky headers over scrolling content); in `.dark` it is the Glow white 6%.
  */
 @utility glass {
   --card: var(--glass);

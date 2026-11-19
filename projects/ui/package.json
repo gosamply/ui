@@ -1,6 +1,6 @@
 {
   "name": "@gosamply/ui",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Samply design system: spartan/ui helm components and theme",
   "license": "UNLICENSED",
   "peerDependencies": {

@@ -63,8 +63,10 @@ En la hoja de estilos global, después de Tailwind:
 
 Añade también `provideSpartanHlm()` (de `@gosamply/ui/utils`) a los providers de la app. `theme.css` incluye `@source './fesm2022'`, así que el Tailwind de la app escanea las clases de la librería aunque esté en `node_modules`.
 
-Para las pantallas de bienvenida (login, onboarding, estados vacíos) está `<hlm-glow-backdrop />` (de `@gosamply/ui/glow`): luces, puntos y grano de Samply Glow. El contenedor padre pone el fondo, con `dark relative isolate overflow-hidden bg-navy`. La clase `dark` aplica los tokens oscuros solo dentro de esa sección, sea cual sea el tema de la app. No va en pantallas de trabajo.
+Para las pantallas de bienvenida (login, onboarding, estados vacíos) está `<hlm-glow-backdrop />` (de `@gosamply/ui/glow`): luces, puntos y grano de Samply Glow. El contenedor padre pone el fondo, con `light relative isolate overflow-hidden bg-navy text-white`. No va en pantallas de trabajo.
 
-La utilidad `glass` da el efecto vidrio de Glow: fondo translúcido (`--glass`), borde (`--glass-border`) y desenfoque. Sirve para tarjetas (`<hlm-card class="glass">`) y para barras fijas sobre contenido que se desplaza. Con el tema claro es blanco esmerilado; dentro de `.dark`, el blanco al 6 % de Glow. El sidebar usa el mismo vidrio desde sus tokens.
+Las clases `light` y `dark` también funcionan sobre una sección, no solo sobre `<html>`: fijan el tema dentro de ese contenedor, sea cual sea el de la app. La variante `dark:` se detiene en una sección `.light`.
+
+La utilidad `glass` da el efecto vidrio de Glow: fondo translúcido (`--glass`), borde (`--glass-border`) y desenfoque. Está pensada para barras fijas sobre contenido que se desplaza. Con el tema claro es blanco esmerilado; en `.dark`, el blanco al 6 % de Glow. El sidebar es opaco, con el color que toma un header `glass` sobre el fondo.
 
 **Nota:** `@ng-icons` 35 o superior exige Angular 22. Con Angular 21 hay que usar `^34`.
