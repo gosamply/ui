@@ -40,8 +40,9 @@ pnpm ng g @spartan-ng/cli:ui <nombre>
 ## Publicar una versión
 
 1. Sube `version` en `projects/ui/package.json`.
-2. Haz commit de los cambios.
-3. Ejecuta `pnpm release`.
+2. Añade la entrada de la versión en [`projects/ui/CHANGELOG.md`](projects/ui/CHANGELOG.md): qué cambia y, si las apps tienen que adaptar su código (clases que reemplaza una variante, overrides que ya no hacen falta, APIs que cambian), los **pasos de migración** concretos. Las apps los leen desde `node_modules/@gosamply/ui/CHANGELOG.md` al actualizar.
+3. Haz commit de los cambios.
+4. Ejecuta `pnpm release`.
 
 El script compila la librería, hace commit de `dist/ui` en la raíz de un tag `v<version>` y lo sube a `origin`. El commit del tag tiene como padre el commit de código, de modo que cada versión se puede rastrear hasta su código fuente.
 
