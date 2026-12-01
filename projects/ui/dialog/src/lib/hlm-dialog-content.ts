@@ -55,7 +55,12 @@ export class HlmDialogContent {
 
   constructor() {
     classes(() => [
-      'bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-foreground/5 grid max-w-[calc(100%-2rem)] gap-6 rounded-4xl p-6 text-sm ring-1 duration-100 sm:max-w-md relative mx-auto w-full outline-none sm:mx-0',
+      // grid-cols-[minmax(0,1fr)] + *:min-w-0: grid items default to min-width:auto, so wide content (nowrap tables,
+      // select triggers) overflowed the dialog.
+      'bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-foreground/5 grid grid-cols-[minmax(0,1fr)] *:min-w-0 max-w-[calc(100%-2rem)] gap-6 rounded-4xl p-6 text-sm ring-1 duration-100 sm:max-w-md relative mx-auto w-full outline-none sm:mx-0',
+      // A component opened via HlmDialogService is a single grid item, so the gap above doesn't reach its
+      // header/body/footer: lay it out as a column with the same gap. min-h-0 lets a flex-1 overflow-y-auto body scroll.
+      this.component && '[&>:not(button)]:flex [&>:not(button)]:flex-col [&>:not(button)]:gap-6 [&>:not(button)]:min-h-0',
       this._dynamicComponentClass,
     ]);
   }

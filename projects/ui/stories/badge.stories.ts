@@ -10,6 +10,8 @@ import { HlmBadgeImports } from '@gosamply/ui/badge';
       <span hlmBadge>Default</span>
       <span hlmBadge variant="secondary">Secondary</span>
       <span hlmBadge variant="destructive">Destructive</span>
+      <span hlmBadge variant="success">Success</span>
+      <span hlmBadge variant="warning">Warning</span>
       <span hlmBadge variant="outline">Outline</span>
       <span hlmBadge variant="ghost">Ghost</span>
       <a hlmBadge variant="link" href="#">Link</a>

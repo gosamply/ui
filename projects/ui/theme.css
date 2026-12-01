@@ -172,6 +172,16 @@
   backdrop-filter: blur(12px) saturate(180%);
 }
 
+/*
+ * spartan's `shimmer` brightens the highlight in dark mode (l + 0.4), which is invisible on our near-white
+ * --foreground text. Dim it instead, like light mode does, so it works with any text color.
+ */
+@utility shimmer {
+  @variant dark {
+    --_highlight: var(--shimmer-color, oklch(from currentColor l c h / calc(alpha * 0.2)));
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

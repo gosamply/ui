@@ -27,6 +27,22 @@ import { HlmAlertImports } from '@gosamply/ui/alert';
         <h4 hlmAlertTitle>Payment failed</h4>
         <p hlmAlertDescription>Your payment could not be processed. Please check your payment method and try again.</p>
       </hlm-alert>
+      <hlm-alert variant="info">
+        <ng-icon name="lucideInfo" />
+        <h4 hlmAlertTitle>Info</h4>
+      </hlm-alert>
+      <hlm-alert variant="success">
+        <ng-icon name="lucideCircleCheck" />
+        <h4 hlmAlertTitle>Success</h4>
+      </hlm-alert>
+      <hlm-alert variant="warning">
+        <ng-icon name="lucideCircleAlert" />
+        <h4 hlmAlertTitle>Warning</h4>
+      </hlm-alert>
+      <hlm-alert variant="error">
+        <ng-icon name="lucideCircleAlert" />
+        <h4 hlmAlertTitle>Error</h4>
+      </hlm-alert>
     </div>
   `,
 })
