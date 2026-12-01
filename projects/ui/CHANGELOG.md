@@ -4,6 +4,16 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.7.0
+
+### Agregado
+
+- `@gosamply/ui/progress`: `hlm-progress` + `hlm-progress-indicator` (spartan progress). Uso: `<hlm-progress [value]="60" aria-label="…"><hlm-progress-indicator /></hlm-progress>`. Con `[value]="null"` queda indeterminado. `hlm-progress` ya expone `role="progressbar"` y los `aria-value*`. El color del indicador se cambia con una clase de fondo, por ejemplo `<hlm-progress-indicator class="bg-destructive" />`, que reemplaza a `bg-primary`.
+
+### Migración
+
+- Opcional: reemplazá las barras hechas a mano (`<div role="progressbar" …>` con un hijo de `width: %`) por `hlm-progress`. El porcentaje en texto va fuera de la barra.
+
 ## 0.6.1
 
 - El CHANGELOG se publica dentro del paquete. No hay cambios de código ni pasos de migración.
