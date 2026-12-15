@@ -4,6 +4,25 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.8.0
+
+### Agregado
+
+- `@gosamply/ui/avatar`: `hlm-avatar` + `img[hlmAvatarImage]` + `[hlmAvatarFallback]` (spartan avatar sobre `@spartan-ng/brain/avatar`). Muestra la imagen cuando terminó de cargar; mientras tanto, o si falla, el fallback. Uso:
+
+  ```html
+  <hlm-avatar>
+    <img hlmAvatarImage [src]="url" alt="…" />
+    <span hlmAvatarFallback>JD</span>
+  </hlm-avatar>
+  ```
+
+  Tamaño base `size-8` y forma redonda: se cambian con clases en el host (`class="size-10 rounded-lg"`). El color del fallback se cambia con clases en el propio fallback (`class="bg-primary text-primary-foreground"`), que reemplazan a `bg-muted text-muted-foreground`.
+
+### Migración
+
+- Opcional: reemplazá los avatares hechos a mano (un `span` redondo con iniciales o un `img`) por `hlm-avatar`.
+
 ## 0.7.0
 
 ### Agregado
