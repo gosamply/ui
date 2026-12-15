@@ -5,6 +5,9 @@ import { classes } from '@gosamply/ui/utils';
  * Samply Glow backdrop: moving light blobs, a fading dot grid and grain, for welcome screens only
  * (login, onboarding, empty states), never on work screens.
  *
+ * Colors default to Samply's; to rebrand, set on an ancestor: --glow-1 (main blob), --glow-2, --glow-3,
+ * --glow-4 (corner shade) and --glow-dots (dot grid color, with its alpha).
+ *
  * The parent owns the surface and the stacking context:
  *   <section class="relative isolate overflow-hidden bg-navy text-white">
  *     <hlm-glow-backdrop />
@@ -23,7 +26,7 @@ import { classes } from '@gosamply/ui/utils';
     <div class="dots"></div>
     <div class="grain"></div>
   `,
-  // Ported from Samply Glow css/glow-base.css (.mesh, .dots, .grain, .glow-hero). Hex mirrors glow-tokens.css.
+  // Ported from Samply Glow css/glow-base.css (.mesh, .dots, .grain, .glow-hero). Default hex mirrors glow-tokens.css.
   styles: `
     .mesh,
     .dots,
@@ -49,32 +52,32 @@ import { classes } from '@gosamply/ui/utils';
       --x: 42%;
       --y: 0%;
       --s: 760px;
-      --c: #1565c0;
+      --c: var(--glow-1, #1565c0);
       --o: 0.95;
     }
     .mesh i:nth-child(2) {
       --x: 68%;
       --y: 38%;
       --s: 520px;
-      --c: #5fd3e0;
+      --c: var(--glow-2, #5fd3e0);
       --o: 0.5;
     }
     .mesh i:nth-child(3) {
       --x: 18%;
       --y: 62%;
       --s: 560px;
-      --c: #42a5f5;
+      --c: var(--glow-3, #42a5f5);
       --o: 0.42;
     }
     .mesh i:nth-child(4) {
       --x: -10%;
       --y: -20%;
       --s: 420px;
-      --c: #25387a;
+      --c: var(--glow-4, #25387a);
       --o: 0.8;
     }
     .dots {
-      background: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px) 0 0 / 26px 26px;
+      background: radial-gradient(var(--glow-dots, rgb(255 255 255 / 0.09)) 1px, transparent 1.2px) 0 0 / 26px 26px;
       mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent);
     }
     .grain {

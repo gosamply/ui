@@ -64,7 +64,7 @@ En la hoja de estilos global, después de Tailwind:
 
 Añade también `provideSpartanHlm()` (de `@gosamply/ui/utils`) a los providers de la app. `theme.css` incluye `@source './fesm2022'`, así que el Tailwind de la app escanea las clases de la librería aunque esté en `node_modules`.
 
-Para las pantallas de bienvenida (login, onboarding, estados vacíos) está `<hlm-glow-backdrop />` (de `@gosamply/ui/glow`): luces, puntos y grano de Samply Glow. El contenedor padre pone el fondo, con `light relative isolate overflow-hidden bg-navy text-white`. No va en pantallas de trabajo.
+Para las pantallas de bienvenida (login, onboarding, estados vacíos) está `<hlm-glow-backdrop />` (de `@gosamply/ui/glow`): luces, puntos y grano de Samply Glow. El contenedor padre pone el fondo, con `light relative isolate overflow-hidden bg-navy text-white`. No va en pantallas de trabajo. Para una marca propia, definí `--glow-1`…`--glow-4` y `--glow-dots` en un ancestro.
 
 Las clases `light` y `dark` también funcionan sobre una sección, no solo sobre `<html>`: fijan el tema dentro de ese contenedor, sea cual sea el de la app. La variante `dark:` se detiene en una sección `.light`.
 

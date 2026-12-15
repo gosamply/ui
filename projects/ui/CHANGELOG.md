@@ -4,6 +4,16 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.9.0
+
+### Agregado
+
+- `hlm-glow-backdrop`: los colores se pueden cambiar con variables CSS en un ancestro: `--glow-1` (luz principal), `--glow-2`, `--glow-3`, `--glow-4` (sombra de la esquina) y `--glow-dots` (color de la cuadrícula de puntos, con su alpha). Sin definirlas, el glow queda con los colores de Samply.
+
+### Migración
+
+- Ninguna.
+
 ## 0.8.0
 
 ### Agregado
