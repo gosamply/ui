@@ -4,6 +4,17 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.10.1
+
+### Cambiado
+
+- `band`: toma el fondo y el texto del sidebar (`bg-sidebar`, `text-sidebar-foreground`: navy con texto blanco) en lugar de celeste con texto navy, y solo redondea las esquinas de abajo (`rounded-b-2xl`).
+
+### Migración
+
+1. Ubicá cada `band` pegada al header de la app: sin margen ni padding arriba (por ejemplo, sacala del contenedor con `p-4` o cambiá ese padding por `px-4 pb-4`).
+2. Revisá los botones dentro de la banda sobre fondo navy: `outline` (blanco) para acciones secundarias y `default` para la principal.
+
 ## 0.10.0
 
 Aplica Samply Glow a las pantallas de trabajo (SAMU-1808): acción principal clara, estados legibles, menú navy y jerarquía de títulos.

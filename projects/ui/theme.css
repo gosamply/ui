@@ -181,12 +181,13 @@
 }
 
 /*
- * Section band (Samply app design system): sky band with the screen title (`band-title`) on the left and the
- * screen actions on the right. Navy text on sky is 6.5:1, so it stays the same in light and dark.
+ * Section band (Samply app design system): band with the sidebar colors (navy, white text), with the screen title
+ * (`band-title`) on the left and the screen actions on the right. Square top and rounded bottom: it goes right
+ * under the app header, with no space between them.
  *   <header class="band"><h1 class="band-title">Pedidos</h1><div class="flex gap-2">…actions</div></header>
  */
 @utility band {
-  @apply flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-sky px-6 py-4 text-navy shadow-sm;
+  @apply flex flex-wrap items-center justify-between gap-3 rounded-b-2xl bg-sidebar px-6 py-4 text-sidebar-foreground shadow-sm;
 }
 
 @utility band-title {

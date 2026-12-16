@@ -72,7 +72,7 @@ La utilidad `glass` da el efecto vidrio de Glow: fondo translúcido (`--glass`),
 
 Para las pantallas de trabajo:
 
-- `band` + `band-title`: banda de sección celeste con el título de la pantalla a la izquierda y sus acciones a la derecha (`<header class="band"><h1 class="band-title">…</h1><div>…</div></header>`).
+- `band` + `band-title`: banda de sección con los colores del sidebar (navy, texto blanco), sin radio arriba para ir pegada al header de la app, con el título de la pantalla a la izquierda y sus acciones a la derecha (`<header class="band"><h1 class="band-title">…</h1><div>…</div></header>`).
 - `sticky-col`: primera columna fija de una tabla con scroll horizontal; es opaca y toma el fondo de la fila (hover y `data-state="selected"`).
 
 **Nota:** `@ng-icons` 35 o superior exige Angular 22. Con Angular 21 hay que usar `^34`.
