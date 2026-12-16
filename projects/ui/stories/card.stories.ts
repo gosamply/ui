@@ -8,8 +8,17 @@ import { HlmLabelImports } from '@gosamply/ui/label';
 @Component({
   selector: 'spartan-card-preview',
   imports: [HlmCardImports, HlmLabelImports, HlmInputImports, HlmButtonImports],
-  host: { class: 'w-full max-w-md' },
+  host: { class: 'flex w-full max-w-md flex-col gap-4' },
   template: `
+    <!-- Section band (theme.css \`band\` + \`band-title\`): screen title and its actions. -->
+    <header class="band">
+      <h1 class="band-title">Pedidos</h1>
+      <div class="flex gap-2">
+        <button hlmBtn variant="outline" size="sm">Volver</button>
+        <button hlmBtn size="sm">Guardar</button>
+      </div>
+    </header>
+
     <hlm-card class="w-full max-w-sm">
       <hlm-card-header>
         <h3 hlmCardTitle>Login to your account</h3>

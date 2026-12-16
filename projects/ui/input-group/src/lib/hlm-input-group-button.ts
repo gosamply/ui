@@ -3,7 +3,7 @@ import { HlmButton, provideBrnButtonConfig } from '@gosamply/ui/button';
 import { classes } from '@gosamply/ui/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 
-const inputGroupAddonVariants = cva('gap-2 rounded-4xl text-sm flex items-center shadow-none', {
+const inputGroupAddonVariants = cva('gap-2 rounded-md text-sm flex items-center shadow-none', {
   variants: {
     size: {
       xs: "h-6 gap-1 px-1.5 [&>ng-icon:not([class*='text-'])]:text-[length:--spacing(3.5)]",

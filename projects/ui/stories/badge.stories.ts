@@ -8,6 +8,9 @@ import { HlmBadgeImports } from '@gosamply/ui/badge';
   template: `
     <div class="flex flex-wrap gap-2">
       <span hlmBadge>Default</span>
+      <span hlmBadge variant="info">Info</span>
+      <span hlmBadge variant="neutral">Neutral</span>
+      <span hlmBadge variant="solid">Solid</span>
       <span hlmBadge variant="secondary">Secondary</span>
       <span hlmBadge variant="destructive">Destructive</span>
       <span hlmBadge variant="success">Success</span>

@@ -6,12 +6,12 @@ import { HlmTableImports } from '@gosamply/ui/table';
   selector: 'spartan-table-preview',
   imports: [HlmTableImports],
   template: `
-    <div hlmTableContainer>
+    <div hlmTableContainer class="max-w-md">
       <table hlmTable>
         <caption hlmCaption>A list of your recent invoices.</caption>
         <thead hlmTHead>
           <tr hlmTr>
-            <th hlmTh class="w-[100px]">Invoice</th>
+            <th hlmTh class="sticky-col w-[100px]">Invoice</th>
             <th hlmTh>Status</th>
             <th hlmTh>Method</th>
             <th hlmTh class="text-right">Amount</th>
@@ -19,8 +19,8 @@ import { HlmTableImports } from '@gosamply/ui/table';
         </thead>
         <tbody hlmTBody>
           @for (invoice of invoices; track invoice.id) {
-            <tr hlmTr>
-              <td hlmTd class="font-medium">{{ invoice.id }}</td>
+            <tr hlmTr [attr.data-state]="invoice.id === 'INV002' ? 'selected' : null">
+              <td hlmTd class="sticky-col font-medium">{{ invoice.id }}</td>
               <td hlmTd>{{ invoice.status }}</td>
               <td hlmTd>{{ invoice.method }}</td>
               <td hlmTd class="text-right">{{ invoice.amount }}</td>

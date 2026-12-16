@@ -4,6 +4,42 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.10.0
+
+Aplica Samply Glow a las pantallas de trabajo (SAMU-1808): acción principal clara, estados legibles, menú navy y jerarquía de títulos.
+
+### Cambiado
+
+- `hlmBtn`:
+  - `default`: hover `#114E96`, presionado `#0E417D` y sombra azul de Glow.
+  - `outline`: fondo blanco (`bg-card`), borde `#C9D6E5` y hover `#E3F2FD`. Antes era gris (`bg-input/30`) y se confundía con un botón deshabilitado.
+  - `destructive`: rojo sólido con texto blanco. Antes era rosado (texto rojo sobre fondo rojo al 10 %).
+- `hlmBadge`: las variantes son **suaves** (fondo del color al 10 %, borde del color y texto navy, legibles en claro y oscuro): `default` (azul), `success`, `warning` y `destructive`.
+- `hlm-input`, `hlmTextarea`, `hlm-select-trigger`, `hlm-input-group` y `hlm-combobox-chips`: fondo blanco, radio de 8 px (`rounded-lg`) y anillo de foco `ring-ring/25`. El gris queda solo para deshabilitado.
+- Tablas: encabezado `#EAF1FA` (`bg-muted`) con texto 600; hover de fila `#FAFCFF` y fila seleccionada `#DCEAF8` (`data-state="selected"` o `aria-selected="true"` en el `tr`).
+- `hlm-card`: borde `--border` y `shadow-sm`.
+- Sidebar: navy `#0D1B4B` en claro y oscuro, texto blanco, hover `#1B2C66` y activo `#25387A`.
+- Fondo de diálogos y sheets: navy translúcido con desenfoque leve (antes casi negro).
+- `--muted-foreground` en claro pasa de `#5F7D9C` a `#4E6A88`, para llegar a 4,5:1 sobre el fondo y los encabezados de tabla.
+
+### Agregado
+
+- `hlmBadge`: variantes `info` (celeste), `neutral` (gris, para agentes y etiquetas) y `solid` (azul sólido, solo para descuentos).
+- Tokens: `--primary-hover`, `--primary-active`, `--row-hover`, `--row-selected` y `--sidebar-active`, con sus clases (`bg-primary-hover`, `bg-row-selected`, `bg-sidebar-active`…).
+- Utilidades en `theme.css`:
+  - `band` y `band-title`: banda de sección celeste con texto navy (`<header class="band"><h1 class="band-title">…</h1><div>acciones</div></header>`).
+  - `sticky-col`: primera columna fija de una tabla, opaca, con el fondo de la fila en hover y selección y una línea a la derecha.
+
+### Migración
+
+1. **Acción principal:** `outline` ya no es gris, así que deja de servir como "botón neutro" para la acción principal. En cada pantalla o bloque, la acción principal (guardar, confirmar, filtrar, ingresar un pago) usa la variante por defecto (sin `variant`); Volver y Cancelar usan `outline`, y limpiar filtros `ghost`.
+2. **Badges de estado:** reemplazá las clases de color por variantes: `class="bg-success text-success-foreground"` → `variant="success"`, `bg-warning …` → `variant="warning"`, `bg-destructive …` → `variant="destructive"`, `bg-sky text-white` → `variant="info"`, `bg-muted-foreground text-white` → `variant="neutral"`, `bg-navy text-white` → `variant="default"` o, si es un descuento, `variant="solid"`. Un `hlmBadge` sin `variant` deja de ser azul sólido: si era un descuento, pasalo a `variant="solid"`.
+3. **Botón `destructive`:** ahora es sólido. Si se usaba como botón "suave" (por ejemplo en un grupo de íconos), cambialo por `outline` con el ícono en `text-destructive`.
+4. **Columna fija:** reemplazá las clases hechas a mano (`position: sticky`, `bg-card/30`, `backdrop-blur-sm`, sombra) en el `th` y los `td` de la columna por `sticky-col`. Para que la fila seleccionada se vea, poné `[attr.data-state]="checked ? 'selected' : null"` en el `tr`.
+5. **Títulos de pantalla:** pasá el título (`hlm-card-header` con `h2` en mayúsculas) a una banda `band` fuera de la card, con las acciones de la pantalla a la derecha.
+6. **Header de la app:** si el header usaba `bg-(--sidebar)` para verse igual que el sidebar, ahora quedaría navy: usá `bg-background` o la utilidad `glass`.
+7. **Verificación:** el build tiene que pasar; un grep de `backdrop-blur-sm` y de `text-white` sobre badges no debería devolver nada.
+
 ## 0.9.0
 
 ### Agregado

@@ -68,6 +68,11 @@ Para las pantallas de bienvenida (login, onboarding, estados vacíos) está `<hl
 
 Las clases `light` y `dark` también funcionan sobre una sección, no solo sobre `<html>`: fijan el tema dentro de ese contenedor, sea cual sea el de la app. La variante `dark:` se detiene en una sección `.light`.
 
-La utilidad `glass` da el efecto vidrio de Glow: fondo translúcido (`--glass`), borde (`--glass-border`) y desenfoque. Está pensada para barras fijas sobre contenido que se desplaza. Con el tema claro es blanco esmerilado; en `.dark`, el blanco al 6 % de Glow. El sidebar es opaco, con el color que toma un header `glass` sobre el fondo.
+La utilidad `glass` da el efecto vidrio de Glow: fondo translúcido (`--glass`), borde (`--glass-border`) y desenfoque. Está pensada para barras fijas sobre contenido que se desplaza. Con el tema claro es blanco esmerilado; en `.dark`, el blanco al 6 % de Glow. El sidebar es navy en claro y en oscuro (hover `--sidebar-accent`, ítem activo `--sidebar-active`).
+
+Para las pantallas de trabajo:
+
+- `band` + `band-title`: banda de sección celeste con el título de la pantalla a la izquierda y sus acciones a la derecha (`<header class="band"><h1 class="band-title">…</h1><div>…</div></header>`).
+- `sticky-col`: primera columna fija de una tabla con scroll horizontal; es opaca y toma el fondo de la fila (hover y `data-state="selected"`).
 
 **Nota:** `@ng-icons` 35 o superior exige Angular 22. Con Angular 21 hay que usar `^34`.

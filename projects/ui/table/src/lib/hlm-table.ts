@@ -34,7 +34,7 @@ export class HlmTable {
 })
 export class HlmTHead {
   constructor() {
-    classes(() => '[&_tr]:border-b');
+    classes(() => 'bg-muted [&_tr]:border-b [&_tr]:hover:bg-transparent');
   }
 }
 
@@ -76,7 +76,10 @@ export class HlmTFoot {
 })
 export class HlmTr {
   constructor() {
-    classes(() => 'hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors has-aria-expanded:bg-muted/50');
+    classes(
+      () =>
+        'hover:bg-row-hover data-[state=selected]:bg-row-selected aria-selected:bg-row-selected border-b transition-colors has-aria-expanded:bg-row-hover',
+    );
   }
 }
 
@@ -90,7 +93,7 @@ export class HlmTr {
 })
 export class HlmTh {
   constructor() {
-    classes(() => 'text-foreground h-12 px-3 text-start align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pe-0');
+    classes(() => 'text-foreground h-12 px-3 text-start align-middle font-semibold whitespace-nowrap [&:has([role=checkbox])]:pe-0');
   }
 }
 
