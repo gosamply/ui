@@ -181,13 +181,13 @@
 }
 
 /*
- * Section band (Samply app design system): band with the sidebar colors (navy, white text), with the screen title
+ * Section band (Samply app design system): band with the card look (background, text, border and shadow), with the screen title
  * (`band-title`) on the left and the screen actions on the right. Square top and rounded bottom: it goes right
  * under the app header, with no space between them.
  *   <header class="band"><h1 class="band-title">Pedidos</h1><div class="flex gap-2">…actions</div></header>
  */
 @utility band {
-  @apply flex flex-wrap items-center justify-between gap-3 rounded-b-2xl bg-sidebar px-6 py-4 text-sidebar-foreground shadow-sm;
+  @apply flex flex-wrap items-center justify-between gap-3 rounded-b-2xl bg-card px-6 py-4 text-card-foreground shadow-sm ring-1 ring-border;
 }
 
 @utility band-title {

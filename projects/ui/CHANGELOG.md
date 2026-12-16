@@ -4,6 +4,16 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.10.2
+
+### Cambiado
+
+- `band`: toma el aspecto de `hlm-card` (`bg-card`, `text-card-foreground`, `ring-1 ring-border`, `shadow-sm`) en lugar de los colores del sidebar. Sigue con las esquinas de arriba rectas (`rounded-b-2xl`), para ir pegada al header de la app.
+
+### Migración
+
+No requiere cambios de código. Revisá que la acción principal de cada banda sea `default` y las secundarias `outline`, ahora sobre fondo blanco.
+
 ## 0.10.1
 
 ### Cambiado
