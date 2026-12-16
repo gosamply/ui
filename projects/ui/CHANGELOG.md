@@ -4,6 +4,16 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.10.3
+
+### Corregido
+
+- `hlmBtn` `variant="destructive"`: el texto y los íconos no eran blancos en modo claro. La clase `text-destructive-foreground` no se generaba porque el color `--color-destructive-foreground` no estaba registrado en `@theme` (el preset de spartan solo registra `--color-destructive`). Ahora `theme.css` lo registra, así que `text-destructive-foreground`, `bg-destructive-foreground`, etc. funcionan en cualquier app.
+
+### Migración
+
+Opcional: reemplazá los parches `text-(--destructive-foreground)` por `text-destructive-foreground`.
+
 ## 0.10.2
 
 ### Cambiado
