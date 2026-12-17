@@ -4,6 +4,29 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.12.0
+
+### Cambiado (rompe compatibilidad)
+
+- `hlmBadge` vuelve a las variantes originales de spartan: `default` (azul sólido), `secondary`, `destructive` (rojo suave con texto rojo), `outline`, `ghost` y `link`. Se quitan `info`, `neutral`, `success`, `warning` y `solid`: los colores propios de cada producto pasan a definirse en la app con tonos.
+
+### Agregado
+
+- Tonos de badge por app: `provideHlmBadgeTones({ nombre: 'clases de Tailwind' })` y `<span hlmBadge tone="nombre">`. Las clases del tono reemplazan los colores de la variante (se combinan con tailwind-merge). Un provider en una ruta o un componente suma tonos a los heredados. Ver el README.
+- Input `dot` en `hlmBadge`: punto delante del texto, del color del texto.
+
+### Pasos de migración
+
+1. Creá un archivo de tonos en la app (por ejemplo `app/config/badge-tones.ts`) y registralo en los providers con `provideHlmBadgeTones(BADGE_TONES)` (de `@gosamply/ui/badge`).
+2. Reemplazá cada `variant` quitado por un tono: `variant="info|neutral|success|warning|solid"` → `tone="…"`. Para conservar el aspecto de 0.11, estos son los equivalentes:
+   - `info`: `border-info/70 bg-info-soft text-foreground`
+   - `neutral`: `border-border bg-muted text-foreground`
+   - `success`: `border-success/40 bg-success-soft text-foreground`
+   - `warning`: `border-warning/40 bg-warning-soft text-foreground`
+   - `solid`: `border-transparent bg-primary text-primary-foreground`
+3. Revisá los badges con `variant="destructive"` o sin `variant`: ahora `destructive` es rojo suave con texto rojo, y el `default` es azul sólido. Si querías el aspecto suave de 0.11, usá un tono.
+4. En el código TypeScript que tipaba variantes (`BadgeVariants['variant']`) con los valores quitados, cambiá a `string` para el nombre del tono, o a `keyof typeof BADGE_TONES`.
+
 ## 0.11.0
 
 ### Cambiado

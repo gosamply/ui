@@ -75,4 +75,23 @@ Para las pantallas de trabajo:
 - `band` + `band-title`: banda de sección con el aspecto de `hlm-card` (fondo, texto, borde y sombra), sin radio arriba para ir pegada al header de la app, con el título de la pantalla a la izquierda y sus acciones a la derecha (`<header class="band"><h1 class="band-title">…</h1><div>…</div></header>`).
 - `sticky-col`: primera columna fija de una tabla con scroll horizontal; es opaca y toma el fondo de la fila (hover y `data-state="selected"`).
 
+Los colores de los badges de cada producto (estados, etiquetas, etc.) se definen en la app, no en la librería. `hlmBadge` trae solo las variantes de spartan (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`), y cada app registra sus **tonos** con clases de Tailwind:
+
+```ts
+// app/config/badge-tones.ts (misma forma en cada app)
+export const BADGE_TONES = {
+  created: 'border-transparent bg-[#E3F0FD] text-[#1565C0]',
+  pending: 'border-transparent bg-[#FFF3E0] text-[#B26A00] dark:bg-[#3D2A0A] dark:text-[#FFC266]',
+} satisfies HlmBadgeTones;
+
+// providers de la app
+provideHlmBadgeTones(BADGE_TONES),
+```
+
+```html
+<span hlmBadge tone="created" dot>Creado</span>
+```
+
+Las clases del tono reemplazan los colores de la variante. `dot` agrega un punto del color del texto. Nombrá los tonos por su significado (`created`, `pending`) y no por el color, así cambiar un color no obliga a tocar las pantallas. Un `provideHlmBadgeTones` en una ruta o un componente suma tonos a los de la app. Si se usa un tono que no está registrado, en desarrollo aparece un aviso en la consola.
+
 **Nota:** `@ng-icons` 35 o superior exige Angular 22. Con Angular 21 hay que usar `^34`.
