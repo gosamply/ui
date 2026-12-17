@@ -4,6 +4,17 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.10.4
+
+### Corregido
+
+- `hlm-input-group`: al deshabilitar el control (`hlmInputGroupInput` o `hlmInputGroupTextarea`), todo el grupo se ve deshabilitado: fondo `bg-muted`, opacidad 50 % y cursor `not-allowed`, incluidos los addons y botones. Antes solo el input se ponía gris y el addon quedaba blanco.
+- `hlmInputGroupInput`: deshabilitado ya no pinta su propio gris ni opacidad (lo hace el grupo), para que el fondo sea parejo.
+
+### Migración
+
+No requiere cambios. El atributo `data-disabled="true"` en `hlm-input-group` deja de ser necesario para atenuar los addons: podés quitarlo si lo agregabas a mano.
+
 ## 0.10.3
 
 ### Corregido
