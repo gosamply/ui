@@ -84,6 +84,14 @@
   --success-foreground: oklch(1 0 0); /* #FFFFFF */
   --warning: oklch(0.734 0.158 71.033); /* #E69500 --amber */
   --warning-foreground: oklch(1 0 0); /* #FFFFFF */
+  --info: oklch(0.805 0.106 205.302); /* #5FD3E0 --aqua */
+  /* Soft status backgrounds (badges and alerts): the color mixed with the card, opaque so they
+     look the same over any surface. Mixed in srgb, which is the same as painting the color at that alpha. */
+  --primary-soft: color-mix(in srgb, var(--primary) 16%, var(--card));
+  --info-soft: color-mix(in srgb, var(--info) 22%, var(--card));
+  --success-soft: color-mix(in srgb, var(--success) 10%, var(--card));
+  --warning-soft: color-mix(in srgb, var(--warning) 10%, var(--card));
+  --destructive-soft: color-mix(in srgb, var(--destructive) 10%, var(--card));
   --border: oklch(0.927 0.014 247.977); /* #E0E8F0 --border */
   --input: oklch(0.871 0.025 251.92); /* #C9D6E5 --border-strong */
   --ring: oklch(0.513 0.16 255.673); /* #1565C0 */
@@ -121,7 +129,8 @@
   --secondary: oklch(0.316 0.104 267.7); /* #1B2C66 --navy-700 */
   --secondary-foreground: oklch(1 0 0);
   --muted: oklch(0.316 0.104 267.7); /* #1B2C66 */
-  --muted-foreground: oklch(0.711 0.096 245.283); /* #6DA8DA --sky */
+  /* #A9B8D3: neutral blue-grey secondary text (9.1:1 on --background, 6.6:1 on --muted); it was sky, which read as colored text */
+  --muted-foreground: oklch(0.78 0.042 262.251);
   --accent: oklch(0.316 0.104 267.7); /* #1B2C66 */
   --accent-foreground: oklch(1 0 0);
   --border: oklch(1 0 0 / 12%);
@@ -131,6 +140,14 @@
   --primary-active: oklch(0.634 0.15 248.249); /* #2D8FE0 */
   --row-hover: oklch(0.281 0.097 266.46); /* #132458 */
   --row-selected: oklch(0.365 0.115 268.16); /* #25387A --navy-600 */
+  --info: oklch(0.805 0.106 205.302); /* #5FD3E0 --aqua */
+  /* Soft status backgrounds: mixed with --background (navy-900), darker than the card. Redeclared here
+     (not inherited from :root) so a scoped `.dark` wrapper gets the dark mix. */
+  --primary-soft: color-mix(in srgb, var(--primary) 16%, var(--background));
+  --info-soft: color-mix(in srgb, var(--info) 14%, var(--background));
+  --success-soft: color-mix(in srgb, var(--success) 16%, var(--background));
+  --warning-soft: color-mix(in srgb, var(--warning) 16%, var(--background));
+  --destructive-soft: color-mix(in srgb, var(--destructive) 16%, var(--background));
   /* Glow glass: white 6% + white 12% line (--glass / --glass-line) */
   --glass: oklch(1 0 0 / 6%);
   --glass-border: oklch(1 0 0 / 12%);
@@ -142,6 +159,12 @@
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-primary-soft: var(--primary-soft);
+  --color-info-soft: var(--info-soft);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive-soft: var(--destructive-soft);
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
   --color-row-hover: var(--row-hover);

@@ -4,6 +4,20 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.11.0
+
+### Cambiado
+
+- Tokens nuevos de fondo suave, opacos: `--primary-soft`, `--info-soft`, `--success-soft`, `--warning-soft` y `--destructive-soft` (utilidades `bg-primary-soft`, `bg-info-soft`, etc.). En claro son el color mezclado con la card, casi iguales a los `/10` anteriores. En oscuro se mezclan con el fondo navy-900 y quedan más oscuros que la card. Al ser opacos, se ven igual sobre cualquier superficie.
+- Token nuevo `--info` (`#5FD3E0`, aqua de Glow), con utilidades `bg-info`, `text-info` y `border-info`.
+- Badges: `default`, `info`, `success`, `warning` y `destructive` usan los fondos suaves. `info` pasa de celeste (sky) a aqua, para distinguirse de `default` (azul), que tiene un fondo un poco más marcado.
+- Alerts: `info`, `success`, `warning` y `error` usan los fondos suaves. `info` pasa a aqua (antes era `bg-secondary`).
+- `--muted-foreground` en oscuro pasa de sky (`#6DA8DA`) a gris azulado (`#A9B8D3`): el texto secundario, los placeholders y las descripciones de alertas dejan de verse celestes.
+
+### Pasos de migración
+
+- Ninguno obligatorio. Si una app pintaba algo «info» a mano con `bg-sky`, puede pasarlo a `bg-info-soft` / `border-info` para que combine con los badges y alerts.
+
 ## 0.10.4
 
 ### Corregido

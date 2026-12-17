@@ -9,11 +9,11 @@ const alertVariants = cva(
       variant: {
         default: 'bg-card text-card-foreground',
         destructive: 'text-destructive bg-card *:data-[slot=alert-description]:text-destructive/90 *:[ng-icon]:text-current',
-        // Tinted status variants, built on theme tokens so they work in light and dark.
-        info: 'border-primary/20 bg-secondary text-foreground',
-        success: 'border-success/30 bg-success/10 text-foreground',
-        warning: 'border-warning/30 bg-warning/10 text-foreground',
-        error: 'border-destructive/30 bg-destructive/10 text-foreground',
+        // Tinted status variants on the opaque --*-soft tokens, so they work in light and dark over any surface.
+        info: 'border-info/50 bg-info-soft text-foreground',
+        success: 'border-success/30 bg-success-soft text-foreground',
+        warning: 'border-warning/30 bg-warning-soft text-foreground',
+        error: 'border-destructive/30 bg-destructive-soft text-foreground',
       },
     },
     defaultVariants: {
