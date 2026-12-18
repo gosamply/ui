@@ -1,0 +1,4 @@
+{
+  "module": "../fesm2022/gosamply-ui-progress.mjs",
+  "typings": "../types/gosamply-ui-progress.d.ts"
+}

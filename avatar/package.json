@@ -1,0 +1,4 @@
+{
+  "module": "../fesm2022/gosamply-ui-avatar.mjs",
+  "typings": "../types/gosamply-ui-avatar.d.ts"
+}
