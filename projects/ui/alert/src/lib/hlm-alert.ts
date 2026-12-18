@@ -9,11 +9,15 @@ const alertVariants = cva(
       variant: {
         default: 'bg-card text-card-foreground',
         destructive: 'text-destructive bg-card *:data-[slot=alert-description]:text-destructive/90 *:[ng-icon]:text-current',
-        // Tinted status variants on the opaque --*-soft tokens, so they work in light and dark over any surface.
-        info: 'border-info/50 bg-info-soft text-foreground',
-        success: 'border-success/30 bg-success-soft text-foreground',
-        warning: 'border-warning/30 bg-warning-soft text-foreground',
-        error: 'border-destructive/30 bg-destructive-soft text-foreground',
+        // Status variants: opaque --*-soft background, and text and icon in a dark shade of the color (mixed with
+        // --foreground, so it turns light in dark mode). Same look as the richColors toasts.
+        info: 'border-info/50 bg-info-soft text-[color-mix(in_srgb,var(--info)_60%,var(--foreground))] *:data-[slot=alert-description]:text-current',
+        success:
+          'border-success/30 bg-success-soft text-[color-mix(in_srgb,var(--success)_60%,var(--foreground))] *:data-[slot=alert-description]:text-current',
+        warning:
+          'border-warning/30 bg-warning-soft text-[color-mix(in_srgb,var(--warning)_60%,var(--foreground))] *:data-[slot=alert-description]:text-current',
+        error:
+          'border-destructive/30 bg-destructive-soft text-[color-mix(in_srgb,var(--destructive)_70%,var(--foreground))] *:data-[slot=alert-description]:text-current',
       },
     },
     defaultVariants: {

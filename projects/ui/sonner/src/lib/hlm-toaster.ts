@@ -87,6 +87,20 @@ export class HlmToaster {
       '--normal-text': 'var(--popover-foreground)',
       '--normal-border': 'var(--border)',
       '--border-radius': 'var(--radius)',
+      // richColors with the Glow palette: soft background, text and icon in a dark shade of the color (mixed with
+      // --foreground, so it turns light in dark mode). Same look as the alerts.
+      '--success-bg': 'var(--success-soft)',
+      '--success-border': 'color-mix(in srgb, var(--success) 30%, transparent)',
+      '--success-text': 'color-mix(in srgb, var(--success) 60%, var(--foreground))',
+      '--info-bg': 'var(--info-soft)',
+      '--info-border': 'color-mix(in srgb, var(--info) 50%, transparent)',
+      '--info-text': 'color-mix(in srgb, var(--info) 60%, var(--foreground))',
+      '--warning-bg': 'var(--warning-soft)',
+      '--warning-border': 'color-mix(in srgb, var(--warning) 30%, transparent)',
+      '--warning-text': 'color-mix(in srgb, var(--warning) 60%, var(--foreground))',
+      '--error-bg': 'var(--destructive-soft)',
+      '--error-border': 'color-mix(in srgb, var(--destructive) 30%, transparent)',
+      '--error-text': 'color-mix(in srgb, var(--destructive) 70%, var(--foreground))',
     },
     { alias: 'style' },
   );

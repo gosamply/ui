@@ -4,6 +4,18 @@ Cada versión lista lo que cambia y, cuando una app tiene que adaptar su código
 
 Este archivo se publica dentro del paquete: en una app está en `node_modules/@gosamply/ui/CHANGELOG.md`.
 
+## 0.13.0
+
+### Cambiado
+
+- `--info` pasa de aqua (`#5FD3E0`) a blue light (`#42A5F5`) de Glow. `--info-soft` se ajusta al nuevo color (12 % sobre la card en claro, 16 % sobre el fondo en oscuro). En oscuro, `--info` queda igual que `--primary`.
+- Alerts `info`, `success`, `warning` y `error`: el título, la descripción y el ícono pasan a un tono oscuro del color de la variante, sobre el mismo fondo suave y con el mismo borde. El tono es el color mezclado con `--foreground`, así que en oscuro queda claro.
+- Toasts con `richColors` (`<hlm-toaster richColors />`): success, info, warning y error usan la paleta de Glow, con el mismo estilo que las alerts (fondo suave, borde y texto en un tono oscuro del color). Antes usaban los colores de fábrica de sonner.
+
+### Pasos de migración
+
+Ninguno obligatorio. Si una app tenía clases propias en alerts o toasts para lograr este estilo, se pueden quitar.
+
 ## 0.12.0
 
 ### Cambiado (rompe compatibilidad)
